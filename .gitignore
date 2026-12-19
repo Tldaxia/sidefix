@@ -1,0 +1,24 @@
+# Keep private inputs and outputs out of the source-only repository.
+*
+!*/
+!/.gitignore
+!/requirements.txt
+!/sidefix_sim/sidefix.py
+!/benchmarks/.gitignore
+!/benchmarks/.dockerignore
+!/benchmarks/Dockerfile
+!/benchmarks/isaac.sh
+!/benchmarks/rpent/pi05_bridge.py
+!/benchmarks/rpent/serve_pi05.py
+!/restoration_eval/__init__.py
+!/restoration_eval/__main__.py
+!/restoration_eval/bridge.py
+!/restoration_eval/catalog.py
+!/restoration_eval/flux_server.py
+!/restoration_eval/geometry.py
+!/restoration_eval/live.py
+!/restoration_eval/physics.py
+!/restoration_eval/prompts.py
+!/restoration_eval/report.py
+!/restoration_eval/scoring.py
+!/restoration_eval/protocol.json
