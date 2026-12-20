@@ -32,7 +32,7 @@ def connect(policy, host, port, seed, label):
                 self.client._ws.close()
 
         client_type = SinglePrompt
-    elif policy in ("groot_n17", "groot_n17_droid"):
+    elif policy == "groot_n17_droid":
         from policies.gr00t.client import GR00TDroidJointposClient
 
         class Droid17(GR00TDroidJointposClient):

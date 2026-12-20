@@ -2,8 +2,9 @@
   "version": "restoration-v1",
   "policies": {
     "pi05": "π0.5",
-    "groot_n17": "GR00T-N1.7",
-    "cosmos3_nano": "Cosmos3 Nano Policy GenW8A8"
+    "groot_n17_droid": "GR00T-N1.7-DROID",
+    "cosmos3_nano": "Cosmos3 Nano Policy GenW8A8",
+    "flux3_droid_fp8r": "FLUX 3 Action DROID FP8r"
   },
   "seeds": [0, 1, 2],
   "fall_deg": 60.0,

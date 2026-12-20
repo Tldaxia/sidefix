@@ -66,12 +66,9 @@ def run(args, scene):
             factory,
         )
         if args.policy in DROID_MODELS:
-            record["configured_checkpoint"], record["revision"] = DROID_MODELS[
-                args.policy
-            ]
-        if args.policy == "groot_n17":
-            record["configured_checkpoint"] = "nvidia/GR00T-N1.7-DROID"
-            result["configured_checkpoint"] = record["configured_checkpoint"]
+            checkpoint, revision = DROID_MODELS[args.policy]
+            for output in (record, result):
+                output.update(configured_checkpoint=checkpoint, revision=revision)
         for filename, data in (("episode.jsonl", record), ("score.json", result)):
             with (args.out / filename).open("x", encoding="utf-8") as f:
                 print(json.dumps(data, ensure_ascii=False, allow_nan=False), file=f)

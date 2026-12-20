@@ -79,6 +79,21 @@ restored True
 
 默认 `pose` 模式要求位置误差不超过 2 厘米、旋转误差不超过 10°。稳定性检查比较最后 0.5 秒内任意两帧的变化，平移上限为 0.2 厘米，旋转上限为 2°。其他模式还可检查相对位姿、支撑或包含关系。阈值、策略和随机种子见 [`protocol.json`](restoration_eval/protocol.json)。
 
+## 评测策略
+
+默认计划为每项任务安排四种策略，每种策略使用环境种子 0、1、2，共 12 个回合。
+
+| 策略 ID | 模型 |
+| --- | --- |
+| `pi05` | π0.5 |
+| `groot_n17_droid` | GR00T-N1.7-DROID |
+| `cosmos3_nano` | Cosmos3 Nano Policy GenW8A8 |
+| `flux3_droid_fp8r` | FLUX 3 Action DROID FP8r |
+
+GR00T 使用 DROID 权重，每路相机只传当前帧。FLUX 通过 [FP8r 服务](restoration_eval/flux_server.py) 接收相机组合图像。两者的预期权重路径和版本由 [`DROID_MODELS`](restoration_eval/catalog.py) 指定，在线运行时会写入回合记录和评分文件。启动策略服务时需另外加载对应权重。
+
+旧版 `groot_n17` 记录可能来自不同权重，当前协议不将其计入 `groot_n17_droid`。如需按原协议评估旧记录，请使用 [旧版代码](https://github.com/Tldaxia/sidefix/tree/37036d5)。
+
 ## 接入自己的任务
 
 | 入口 | 用途 |
@@ -96,6 +111,10 @@ python -m restoration_eval plan
 
 # 每行一个 JSON 回合，报告必须写入新文件
 python -m restoration_eval score episodes.jsonl --out report.json
+
+# 仅评测 GR00T-N1.7-DROID 和 FLUX 3 Action DROID FP8r
+SIDEFIX_SUITE=droid-600 python -m restoration_eval plan
+SIDEFIX_SUITE=droid-600 python -m restoration_eval score droid.jsonl --out droid-report.json
 ```
 
 在线运行入口为 [`live.py`](restoration_eval/live.py)，另需 NumPy、Isaac Sim、Isaac Lab、RoboLab 和相应的策略服务。仅运行快速示例时无需安装这些依赖。

@@ -24,13 +24,7 @@ DROID_MODELS = {
     ),
 }
 if os.environ.get("SIDEFIX_SUITE") == "droid-600":
-    PROTOCOL = dict(
-        PROTOCOL,
-        policies={
-            "groot_n17_droid": "GR00T-N1.7-DROID",
-            "flux3_droid_fp8r": "FLUX 3 Action DROID FP8r",
-        },
-    )
+    PROTOCOL["policies"] = {p: PROTOCOL["policies"][p] for p in DROID_MODELS}
 
 
 @dataclass(frozen=True)
